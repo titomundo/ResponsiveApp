@@ -1,19 +1,11 @@
-import { StyleSheet, Animated, useWindowDimensions, Text } from "react-native";
-import * as ScreenOrientation from "expo-screen-orientation";
+import { StyleSheet, Animated, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ParallaxHeader from "@/components/ParallaxHeader";
 import { ScrollViewDes } from "@/components/ScrollViews";
-import { useEffect, useRef } from "react";
-import { CintaDeslizable } from "@/components/HorGallery";
+import { useRef } from "react";
 
 export default function HomeScreen() {
   const scrollY = useRef(new Animated.Value(0)).current;
-  const { width, height } = useWindowDimensions();
-  const isLandScape = width > height;
-
-  useEffect(() => {
-    ScreenOrientation.unlockAsync();
-  }, []);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -23,8 +15,23 @@ export default function HomeScreen() {
         backgroundImage={require("@/assets/images/bg.jpg")}
       />
       <ScrollViewDes scrollY={scrollY}>
-		<CintaDeslizable />
-	  </ScrollViewDes>
+        {Array.from({ length: 10 }).map((_, index) => (
+          <View
+            key={index}
+            style={[styles.item, { backgroundColor: "#e0e0e0" }]}
+          >
+            <View
+              style={{
+                flex: 1,
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <Text>Item {index + 1}</Text>
+            </View>
+          </View>
+        ))}
+      </ScrollViewDes>
     </SafeAreaView>
   );
 }
@@ -33,6 +40,14 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    paddingVertical: 10,
+    paddingVertical: 5,
+  },
+  item: {
+    margin: 5,
+    backgroundColor: "#e0e0e0",
+    padding: 10,
+    flex: 1,
+    height: 80,
+    width: "100%",
   },
 });

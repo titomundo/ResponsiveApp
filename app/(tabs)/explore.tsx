@@ -1,38 +1,41 @@
-import { StyleSheet } from 'react-native';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
+import { StyleSheet, Animated, View } from 'react-native';
+import ParallaxHeader from '@/components/ParallaxHeader';
+import { useWindowDimensions } from 'react-native';
+import { useRef, useEffect } from 'react';
+import * as ScreenOrientation from "expo-screen-orientation";
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Principal } from '@/components/Principal';
+import { CintaDeslizable } from '@/components/HorGallery';
+import { ScrollViewDes } from '@/components/ScrollViews';
 
 export default function TabTwoScreen() {
+  const scrollY = useRef(new Animated.Value(0)).current;
+  const { width, height } = useWindowDimensions();
+  const isLandScape = width > height;
+
+  useEffect(() => {
+    ScreenOrientation.unlockAsync();
+  }, []);
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      
-      
-      
-      
-      
-      
-    </ParallaxScrollView>
+	<SafeAreaView style={styles.container}>
+      <ParallaxHeader
+        title="Dinámico"
+        scrollY={scrollY}
+        backgroundImage={require("@/assets/images/bg.jpg")}
+      />
+	  <ScrollViewDes scrollY={scrollY}>
+		<Principal />
+		<CintaDeslizable />
+	  </ScrollViewDes>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+    paddingVertical: 5,
   },
 });

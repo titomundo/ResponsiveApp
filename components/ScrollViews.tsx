@@ -1,4 +1,9 @@
-import { StyleSheet, Animated, ScrollView as SV, useWindowDimensions } from "react-native";
+import {
+  StyleSheet,
+  Animated,
+  ScrollView as SV,
+  useWindowDimensions,
+} from "react-native";
 
 interface ScrollViewProps {
   children?: React.ReactNode;
@@ -13,9 +18,12 @@ interface ScrollViewDesProps {
   scrollY: Animated.Value;
 }
 
-export const ScrollViewDes: React.FC<ScrollViewDesProps> = ({ children, scrollY }) => {
-  const {width, height} = useWindowDimensions();
-  const paddingTop = width > height ? 80 : 250;
+export const ScrollViewDes: React.FC<ScrollViewDesProps> = ({
+  children,
+  scrollY,
+}) => {
+  const { width, height } = useWindowDimensions();
+  const paddingTop = width > height ? 80 : 200;
 
   return (
     <Animated.ScrollView
@@ -35,7 +43,7 @@ export const ScrollViewDes: React.FC<ScrollViewDesProps> = ({ children, scrollY 
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
-    padding: 10,
+    padding: 5,
   },
   scrollView: {
     flex: 1,

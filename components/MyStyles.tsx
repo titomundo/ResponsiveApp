@@ -20,6 +20,7 @@ export const MyStyles = StyleSheet.create({
   horizontalScroll: {
     flexDirection: "row",
     overflow: "scroll",
+	padding: 5
   },
   horizontalScrollItem: {
     width: 150,
@@ -27,17 +28,16 @@ export const MyStyles = StyleSheet.create({
   },
   scrollViewContainer: {
     flex: 1,
-    padding: 10,
+    padding: 0,
   },
   scrollViewItem: {
     backgroundColor: "#f0f0f0",
     marginBottom: 10,
-    padding: 10,
+    padding: 5,
     borderRadius: 5,
   },
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginVertical: 10,
   },
 });
